@@ -14,13 +14,15 @@
       background-size: cover; background-position: center top; }
     img { max-width: 100%; height: auto; }
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
-    .hero { margin-top: 16px; }
+    /* первый экран: баннер в слоте 600×315 CSS-px (1x — 600 px, 2x — 1200 px) и текст рядом */
+    .hero { display: grid; grid-template-columns: minmax(0, 600px) 1fr; gap: 28px; align-items: center; margin: 16px 0 28px; }
     .hero img { display: block; width: 100%; border-radius: 18px; }
-    h1 { margin: 28px 0 6px; font-weight: normal; font-size: clamp(1.6rem, 4vw, 2.4rem); }
-    .intro { margin: 0 0 24px; max-width: 60ch; }
+    h1 { margin: 0 0 8px; font-weight: normal; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+    .intro { margin: 0; max-width: 60ch; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
     .benefits { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 0 0 32px; padding: 0; list-style: none; }
     .benefits li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: #fff; border-radius: 12px; }
-    .benefits img { flex: none; color: var(--sage); }
+    .benefits img { flex: none; }
     .benefits strong { display: block; }
     .offer { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 24px; align-items: center; margin-bottom: 40px; }
     .offer img { display: block; width: 100%; border-radius: 14px; }
@@ -29,25 +31,27 @@
 </head>
 <body>
   <main class="wrap">
-    <!-- Баннер на первом экране: без ленивой загрузки, высокий приоритет -->
-    <div class="hero">
+    <!-- Первый экран: баннер без ленивой загрузки, с высоким приоритетом (LCP) -->
+    <section class="hero">
       <picture>
-        <source type="image/avif" srcset="img/hero-600w.avif 600w, img/hero-1200w.avif 1200w" sizes="(max-width: 1100px) 100vw, 1068px">
-        <source type="image/webp" srcset="img/hero-600w.webp 600w, img/hero-1200w.webp 1200w" sizes="(max-width: 1100px) 100vw, 1068px">
-        <img src="img/hero-1200w.jpg" width="1200" height="630" loading="eager" fetchpriority="high"
+        <source type="image/avif" srcset="img/hero-1x.avif 1x, img/hero-2x.avif 2x">
+        <source type="image/webp" srcset="img/hero-1x.webp 1x, img/hero-2x.webp 2x">
+        <img src="img/hero-1x.jpg" srcset="img/hero-1x.jpg 1x, img/hero-2x.jpg 2x"
+             width="600" height="315" loading="eager" fetchpriority="high"
              alt="Светлый зал йога-студии: свёрнутый коврик и растение у окна в пастельных тонах, надпись «Дыши свободно» и кнопка «Записаться»">
       </picture>
-    </div>
-
-    <h1>Йога-студия «Прана»</h1>
-    <p class="intro">Спокойные групповые занятия в&nbsp;светлом зале. Подходит тем, кто начинает с&nbsp;нуля, и&nbsp;тем, кто хочет углубить практику.</p>
+      <div>
+        <h1>Йога-студия «Прана»</h1>
+        <p class="intro">Спокойные групповые занятия в&nbsp;светлом зале. Подходит тем, кто начинает с&nbsp;нуля, и&nbsp;тем, кто хочет углубить практику.</p>
+      </div>
+    </section>
 
     <!-- Иконки декоративные: смысл передаёт подпись рядом, поэтому alt="" -->
     <ul class="benefits">
-      <li><img src="img/icon-lotus.svg" width="24" height="24" alt=""><span><strong>Медитация</strong>после каждого занятия</span></li>
-      <li><img src="img/icon-mat.svg" width="24" height="24" alt=""><span><strong>Коврики</strong>выдаём бесплатно</span></li>
-      <li><img src="img/icon-leaf.svg" width="24" height="24" alt=""><span><strong>Тишина</strong>зал с&nbsp;живыми растениями</span></li>
-      <li><img src="img/icon-schedule.svg" width="24" height="24" alt=""><span><strong>Расписание</strong>утро и&nbsp;вечер, 7&nbsp;дней</span></li>
+      <li><img src="img/icon-lotus.svg" width="24" height="24" alt="" loading="lazy"><span><strong>Медитация</strong>после каждого занятия</span></li>
+      <li><img src="img/icon-mat.svg" width="24" height="24" alt="" loading="lazy"><span><strong>Коврики</strong>выдаём бесплатно</span></li>
+      <li><img src="img/icon-leaf.svg" width="24" height="24" alt="" loading="lazy"><span><strong>Тишина</strong>зал с&nbsp;живыми растениями</span></li>
+      <li><img src="img/icon-schedule.svg" width="24" height="24" alt="" loading="lazy"><span><strong>Расписание</strong>утро и&nbsp;вечер, 7&nbsp;дней</span></li>
     </ul>
 
     <!-- Карточка ниже первого экрана: ленивая загрузка -->

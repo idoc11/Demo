@@ -13,7 +13,7 @@
       background-size: cover; background-position: center top; }
     main { max-width: 1200px; margin: 0 auto; padding: 16px; }
     img { max-width: 100%; height: auto; display: block; } /* масштабирование без горизонтальной прокрутки */
-    .hero img { width: 100%; border-radius: 12px; }
+    .hero img { width: 100%; max-width: 600px; margin: 0 auto; border-radius: 12px; } /* слот баннера 600×315 CSS-px: 1x — 600 px, 2x — 1200 px */
     h1 { font-size: 2rem; margin: 24px 0 8px; }
     .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; padding: 0; list-style: none; }
     .features li { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border-radius: 8px; }
@@ -38,10 +38,10 @@
 
     <!-- Иконки декоративные: смысл передаёт текст рядом, поэтому alt="" -->
     <ul class="features">
-      <li><img src="img/icon-cup.svg" width="24" height="24" alt=""> Кофе на любой вкус</li>
-      <li><img src="img/icon-bean.svg" width="24" height="24" alt=""> Свежая обжарка</li>
-      <li><img src="img/icon-clock.svg" width="24" height="24" alt=""> Открыты с 7:00</li>
-      <li><img src="img/icon-location.svg" width="24" height="24" alt=""> В центре города</li>
+      <li><img src="img/icon-cup.svg" width="24" height="24" alt="" loading="lazy"> Кофе на любой вкус</li>
+      <li><img src="img/icon-bean.svg" width="24" height="24" alt="" loading="lazy"> Свежая обжарка</li>
+      <li><img src="img/icon-clock.svg" width="24" height="24" alt="" loading="lazy"> Открыты с 7:00</li>
+      <li><img src="img/icon-location.svg" width="24" height="24" alt="" loading="lazy"> В центре города</li>
     </ul>
 
     <!-- Карточка ниже первого экрана: ленивая загрузка -->

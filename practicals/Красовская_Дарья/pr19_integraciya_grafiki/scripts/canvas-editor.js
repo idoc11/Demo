@@ -108,7 +108,8 @@ uploadBtn.addEventListener('click', async () => {
   serverAnswer.textContent = 'Отправка…';
   try {
     const answer = await uploadToServer(canvas.toDataURL('image/jpeg', 0.9));
-    serverAnswer.innerHTML = `Файл доступен по адресу: <a href="${answer.url}" target="_blank">${answer.url}</a>`;
+    // вывод URL загруженного файла (textContent — без вставки HTML из ответа сервера)
+    serverAnswer.textContent = `Файл загружен: ${answer.url || answer.id}`;
   } catch (error) {
     // Сервера нет — показываем, что FormData сформирована правильно
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));

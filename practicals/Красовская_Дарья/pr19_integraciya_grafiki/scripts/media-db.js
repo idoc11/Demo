@@ -85,18 +85,26 @@ async function renderMediaTable() {
   for (const record of records) {
     const url = URL.createObjectURL(record.blob);
     const row = document.createElement('tr');
-    row.innerHTML = `
-      <td><img alt=""></td>
-      <td>${record.id}</td>
-      <td>${record.name}<br><small>${record.description}</small></td>
-      <td>${(record.size / 1024).toFixed(1)} КБ</td>
-      <td>${new Date(record.createdAt).toLocaleString('ru-RU')}</td>
-      <td><button>Удалить</button></td>`;
-    const img = row.querySelector('img');
+    // ячейки заполняются через textContent: имя файла не вставляется как HTML
+    const cells = ['', record.id, '', `${(record.size / 1024).toFixed(1)} КБ`,
+      new Date(record.createdAt).toLocaleString('ru-RU'), ''].map(text => {
+      const td = document.createElement('td');
+      td.textContent = text;
+      row.appendChild(td);
+      return td;
+    });
+    const img = document.createElement('img');
+    cells[0].appendChild(img);
+    const desc = document.createElement('small');
+    desc.textContent = record.description;
+    cells[2].append(record.name, document.createElement('br'), desc);
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Удалить';
+    cells[5].appendChild(deleteBtn);
     img.src = url;
     img.alt = record.description || record.name;
     img.onload = () => URL.revokeObjectURL(url); // освобождаем память после отрисовки
-    row.querySelector('button').addEventListener('click', async () => {
+    deleteBtn.addEventListener('click', async () => {
       await deleteMedia(record.id);
       renderMediaTable();
     });
