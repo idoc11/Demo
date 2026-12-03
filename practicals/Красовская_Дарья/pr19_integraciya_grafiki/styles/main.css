@@ -1,0 +1,61 @@
+:root {
+  --accent: #6a4c93;
+  --accent-light: #ede7f6;
+  --text: #2d2a32;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Roboto, sans-serif; color: var(--text); background: #f7f5fb; }
+img { max-width: 100%; height: auto; }
+
+.topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+          padding: 14px 24px; background: var(--accent); color: #fff; }
+.logo { font-size: 1.3rem; font-weight: bold; }
+.topbar nav a { color: #fff; margin-left: 16px; text-decoration: none; }
+.topbar nav a:hover { text-decoration: underline; }
+
+main { max-width: 1280px; margin: 0 auto; }
+.block { margin: 20px 16px; padding: 4px 0 8px; background: #fff; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.block h2, .block h3 { margin: 16px 20px 0; color: var(--accent); }
+
+/* Адаптивная сетка (задание 1) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;       /* заполнение карточки без искажения пропорций */
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.gallery-item img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.caption { text-align: center; font-size: 0.9rem; color: #555; margin: 6px 0 0; }
+
+/* Панель инструментов */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; }
+.toolbar button, .toolbar select, .file-label {
+  padding: 7px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--accent-light);
+  color: var(--text); font: inherit; cursor: pointer;
+}
+.toolbar button:disabled, .toolbar select:disabled { opacity: .45; cursor: default; }
+.file-label input { display: none; }
+.danger { border-color: #c62828 !important; background: #ffebee !important; }
+
+#canvas { display: block; max-width: calc(100% - 40px); max-height: 360px; margin: 0 20px; border-radius: 8px; }
+.server-answer { display: block; padding: 8px 20px; color: var(--accent); word-break: break-all; }
+
+/* Таблица базы медиафайлов */
+.media-table { width: calc(100% - 40px); margin: 0 20px 16px; border-collapse: collapse; font-size: .9rem; }
+.media-table th, .media-table td { padding: 6px 8px; border-bottom: 1px solid #e0dce8; text-align: left; }
+.media-table img { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; }
+@media (max-width: 600px) {
+  .media-table th:nth-child(4), .media-table td:nth-child(4),
+  .media-table th:nth-child(5), .media-table td:nth-child(5) { display: none; }
+}

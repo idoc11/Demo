@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПЗ 19 — Красовская Д. — Медиатека</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">Медиатека</span>
+    <nav>
+      <a href="#publish">Галерея</a>
+      <a href="#editor">Редактор</a>
+      <a href="#library">База файлов</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Задание 1: публикация графики в адаптивной сетке -->
+    <section id="publish" class="block">
+      <h2>Пейзажи</h2>
+      <div class="gallery" id="gallery">
+        <div class="gallery-item">
+          <img src="images/photo-01.jpg" alt="Пейзаж «Рассвет»">
+          <p class="caption">Рассвет</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo-02.jpg" alt="Пейзаж «Море»">
+          <p class="caption">Море</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo-03.jpg" alt="Пейзаж «Лес»">
+          <p class="caption">Лес</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo-04.jpg" alt="Пейзаж «Закат»">
+          <p class="caption">Закат</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo-05.jpg" alt="Пейзаж «Горы»">
+          <p class="caption">Горы</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo-06.jpg" alt="Пейзаж «Луг»">
+          <p class="caption">Луг</p>
+        </div>
+        <div class="gallery-item">
+          <img src="images/photo-07.jpg" alt="Пейзаж «Ночь»">
+          <p class="caption">Ночь</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Задания 2 и 3: обработка на Canvas и публикация результата -->
+    <section id="editor" class="block">
+      <h2>Обработка изображения</h2>
+      <div class="toolbar">
+        <label class="file-label">Выбрать файл
+          <input type="file" id="fileInput" accept="image/*">
+        </label>
+        <select id="filterSelect" disabled>
+          <option value="grayscale">Оттенки серого</option>
+          <option value="sepia">Сепия</option>
+          <option value="invert">Инверсия</option>
+        </select>
+        <button id="grayscaleBtn" disabled>Применить фильтр</button>
+        <button id="resetBtn" disabled>Вернуть оригинал</button>
+        <button id="publishBtn" disabled>Опубликовать в галерее</button>
+        <button id="uploadBtn" disabled>Загрузить на сервер</button>
+        <button id="storeBtn" disabled>Сохранить в базу</button>
+      </div>
+      <canvas id="canvas"></canvas>
+      <output id="serverAnswer" class="server-answer"></output>
+      <h3>Опубликовано</h3>
+      <div id="previewContainer" class="gallery"></div>
+    </section>
+
+    <!-- Задание 4: информационная база медиафайлов в IndexedDB -->
+    <section id="library" class="block">
+      <h2>База медиафайлов</h2>
+      <div class="toolbar">
+        <button id="sortBtn">Сначала новые</button>
+        <button id="clearBtn" class="danger">Очистить базу</button>
+      </div>
+      <table class="media-table">
+        <thead><tr><th>Превью</th><th>№</th><th>Название</th><th>Размер</th><th>Добавлено</th><th></th></tr></thead>
+        <tbody id="mediaTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="scripts/canvas-editor.js"></script>
+  <script src="scripts/media-db.js"></script>
+</body>
+</html>

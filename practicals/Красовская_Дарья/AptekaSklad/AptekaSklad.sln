@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34607.119
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AptekaSklad.UI", "AptekaSklad.UI\AptekaSklad.UI.csproj", "{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D301}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AptekaSklad.BusinessLogic", "AptekaSklad.BusinessLogic\AptekaSklad.BusinessLogic.csproj", "{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D302}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AptekaSklad.DataAccess", "AptekaSklad.DataAccess\AptekaSklad.DataAccess.csproj", "{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D303}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AptekaSklad.Tests", "AptekaSklad.Tests\AptekaSklad.Tests.csproj", "{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D304}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D301}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D301}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D301}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D301}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D302}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D302}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D302}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D302}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D303}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D303}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D303}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D303}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D304}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D304}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D304}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B7C1D20-5E2A-4F61-8C3D-7A90B1C2D304}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
