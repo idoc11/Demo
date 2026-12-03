@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кофейня — свежий кофе каждое утро</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; line-height: 1.5; color: #2b2118; background: #fffaf4; }
+    main { max-width: 1200px; margin: 0 auto; padding: 16px; }
+    img { max-width: 100%; height: auto; display: block; } /* масштабирование без горизонтальной прокрутки */
+    .hero img { width: 100%; border-radius: 12px; }
+    h1 { font-size: 2rem; margin: 24px 0 8px; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+    .features li { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border-radius: 8px; }
+    .card { max-width: 600px; margin: 24px auto; }
+    .card img { width: 100%; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- Первый экран: баннер грузится сразу и с высоким приоритетом -->
+    <section class="hero">
+      <picture>
+        <source type="image/avif" srcset="img/banner-600.avif 1x, img/banner-1200.avif 2x">
+        <source type="image/webp" srcset="img/banner-600.webp 1x, img/banner-1200.webp 2x">
+        <img src="img/banner-600.jpg" srcset="img/banner-600.jpg 1x, img/banner-1200.jpg 2x"
+             width="600" height="315" loading="eager" fetchpriority="high"
+             alt="Чашка капучино на деревянном столе у окна в утреннем свете, надпись «Утро начинается с кофе»">
+      </picture>
+    </section>
+
+    <h1>Кофейня: свежий кофе каждое утро</h1>
+
+    <ul class="features">
+      <li><img src="img/icon-cup.svg" width="24" height="24" alt="Чашка кофе"> Кофе на любой вкус</li>
+      <li><img src="img/icon-bean.svg" width="24" height="24" alt="Кофейное зерно"> Свежая обжарка</li>
+      <li><img src="img/icon-clock.svg" width="24" height="24" alt="Часы"> Открыты с 7:00</li>
+      <li><img src="img/icon-location.svg" width="24" height="24" alt="Метка на карте"> В центре города</li>
+    </ul>
+
+    <!-- Карточка ниже первого экрана: ленивая загрузка -->
+    <section class="card">
+      <picture>
+        <source type="image/avif" srcset="img/card-600x800.avif">
+        <source type="image/webp" srcset="img/card-600x800.webp">
+        <img src="img/card-600x800.jpg" width="600" height="800" loading="lazy"
+             alt="Капучино с латте-артом и кофейные зёрна на деревянной доске, карточка «Капучино — 220 ₽»">
+      </picture>
+    </section>
+  </main>
+</body>
+</html>

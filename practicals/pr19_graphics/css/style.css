@@ -1,0 +1,41 @@
+/* Общие стили страницы */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #222;
+  background: #fafafa;
+}
+.page-header { padding: 20px; background: #264653; color: #fff; }
+.page-header h1 { margin: 0; font-size: 1.4rem; }
+section { padding: 0 20px 20px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px; }
+.status { padding: 0 20px; color: #2a9d8f; word-break: break-all; }
+
+/* Задание 1. Адаптивная галерея (код из методички) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;       /* сохранение пропорций без искажения */
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.gallery-item img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.caption {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Базовая адаптивность растровой графики (п. 1.1) */
+img { max-width: 100%; height: auto; }

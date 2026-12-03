@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практическое занятие № 19. Интеграция графики</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Интеграция графики: галерея, Canvas, IndexedDB</h1>
+  </header>
+
+  <!-- Задание 1. Адаптивная галерея как средство публикации графики -->
+  <section>
+    <h2>Задание 1. Адаптивная галерея</h2>
+    <div class="gallery" id="gallery">
+      <div class="gallery-item">
+        <img src="img/sample1.jpg" alt="Пример изображения 1">
+        <p class="caption">Изображение 1</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/sample2.jpg" alt="Пример изображения 2">
+        <p class="caption">Изображение 2</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/sample3.jpg" alt="Пример изображения 3">
+        <p class="caption">Изображение 3</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/sample4.jpg" alt="Пример изображения 4">
+        <p class="caption">Изображение 4</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/sample5.jpg" alt="Пример изображения 5">
+        <p class="caption">Изображение 5</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/sample6.jpg" alt="Пример изображения 6">
+        <p class="caption">Изображение 6</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/sample7.jpg" alt="Пример изображения 7">
+        <p class="caption">Изображение 7</p>
+      </div>
+      <div class="gallery-item">
+        <img src="img/sample8.jpg" alt="Пример изображения 8">
+        <p class="caption">Изображение 8</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Задания 2–3. Обработка на Canvas и публикация -->
+  <section>
+    <h2>Задания 2–3. Обработка фильтром и публикация</h2>
+    <div class="controls">
+      <input type="file" id="fileInput" accept="image/*">
+      <button id="grayscaleBtn" disabled>Применить ч/б</button>
+      <button id="publishBtn" disabled>Опубликовать в галерее</button>
+      <button id="uploadBtn" disabled>Загрузить на сервер</button>
+      <button id="saveDbBtn" disabled>Сохранить в базу</button>
+    </div>
+    <canvas id="canvas" hidden></canvas>
+    <div id="previewContainer" class="gallery"></div>
+    <p id="uploadResult" class="status"></p>
+  </section>
+
+  <!-- Задание 4. Информационная база медиафайлов (IndexedDB) -->
+  <section>
+    <h2>Задание 4. База медиафайлов (IndexedDB)</h2>
+    <div class="controls">
+      <button id="clearDbBtn">Очистить базу</button>
+    </div>
+    <div id="mediaGallery" class="gallery"></div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
